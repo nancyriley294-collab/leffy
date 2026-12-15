@@ -1536,8 +1536,8 @@ function animatePlayer(dt) {
     P.chest.rotation.set(0.02, Math.sin(state.t * 0.9) * 0.06, 0);
     P.legL.pivot.rotation.x = 0.03; P.legR.pivot.rotation.x = -0.05;
     P.legL.joint.rotation.x = 0.06; P.legR.joint.rotation.x = 0.11;
-    P.armL.pivot.rotation.set(0.05, 0, 0.11); P.armR.pivot.rotation.set(-0.02, 0, -0.11);
-    P.armL.joint.rotation.x = -0.24; P.armR.joint.rotation.x = -0.32;
+    P.armL.pivot.rotation.set(0.05, 0, 0.17); P.armR.pivot.rotation.set(-0.02, 0, -0.17);
+    P.armL.joint.rotation.x = -0.10; P.armR.joint.rotation.x = -0.14;
     P.pony.rotation.x += (-0.12 - P.pony.rotation.x) * Math.min(1, dt * 6);
     P.pony.rotation.z = Math.sin(state.t * 1.1) * 0.05;
     return;
