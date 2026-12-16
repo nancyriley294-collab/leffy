@@ -653,14 +653,35 @@ function makeTower() {
   return g;
 }
 
+function boardTex(col) {
+  return canvasTex(128, 64, (g, w, h) => {
+    g.fillStyle = 'rgba(10,12,24,0.92)'; g.fillRect(0, 0, w, h);
+    const c = '#' + col.toString(16).padStart(6, '0');
+    g.globalAlpha = 0.22; g.fillStyle = c; g.fillRect(4, 4, w - 8, h - 8); g.globalAlpha = 1;
+    g.strokeStyle = c; g.lineWidth = 5; g.shadowColor = c; g.shadowBlur = 14;
+    g.strokeRect(6, 6, w - 12, h - 12);
+    g.fillStyle = c;
+    const bars = 2 + ((Math.random() * 2) | 0);
+    for (let i = 0; i < bars; i++) {
+      const bw = w * (0.30 + Math.random() * 0.42);
+      g.fillRect(18, 16 + i * 13, bw, 6);
+    }
+    g.fillStyle = 'rgba(255,255,255,0.85)';
+    g.fillRect(w * 0.62, 16, w * 0.22, 6);
+  });
+}
+
 function makeBoard() {
   const g = new THREE.Group();
   const w = 2.2 + Math.random() * 1.4, h = 1.1 + Math.random() * 0.9;
   const col = NEON_COLORS[(Math.random() * NEON_COLORS.length) | 0];
   const y = 3.1 + h / 2;
+  const tex = boardTex(col);
+  const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
+  panel.position.set(0, y, 0.085);
+  g.add(panel);
   const parts = [
-    { geo: new THREE.BoxGeometry(w, h, 0.16), matrix: M4(0, y, 0), color: col },
-    { geo: new THREE.PlaneGeometry(w * 0.66, h * 0.30), matrix: M4(0, y, -0.10), color: 0x0a0c18 },
+    { geo: new THREE.BoxGeometry(w + 0.16, h + 0.16, 0.14), matrix: M4(0, y, 0), color: 0x1a1f30 },
     { geo: new THREE.CylinderGeometry(0.10, 0.14, y, 6), matrix: M4(0, y / 2, 0), color: 0x141826 },
   ];
   g.add(new THREE.Mesh(mergeParts(parts), neonVC));
@@ -867,18 +888,20 @@ function buildPlayer() {
   headParts.push({ geo: new THREE.SphereGeometry(0.080, 18, 14), matrix: M4(0, -0.050, -0.012, 0, 0, 0, 0.94, 0.86, 0.96), color: SKIN });
   for (const sx of [-1, 1]) {
     headParts.push({ geo: new THREE.SphereGeometry(0.030, 10, 8), matrix: M4(sx * 0.108, -0.002, 0.012, 0, 0, 0, 0.5, 1.05, 0.85), color: SKIN });
-    headParts.push({ geo: new THREE.BoxGeometry(0.052, 0.010, 0.012), matrix: M4(sx * 0.047, 0.052, -0.096, 0, sx * 0.10, sx * 0.14), color: BROW });
+    headParts.push({ geo: new THREE.BoxGeometry(0.044, 0.0075, 0.010), matrix: M4(sx * 0.045, 0.043, -0.098, 0, sx * 0.10, sx * 0.12), color: BROW });
   }
-  headParts.push({ geo: new THREE.SphereGeometry(0.020, 10, 8), matrix: M4(0, -0.018, -0.106, 0, 0, 0, 0.85, 0.95, 0.9), color: SKIN_DK });
-  headParts.push({ geo: new THREE.SphereGeometry(0.028, 14, 10), matrix: M4(0, -0.066, -0.088, 0, 0, 0, 1.0, 0.40, 0.55), color: LIP });
+  headParts.push({ geo: new THREE.SphereGeometry(0.0135, 12, 10), matrix: M4(0, -0.021, -0.1035, 0, 0, 0, 0.80, 1.10, 0.80), color: SKIN_DK });
+  headParts.push({ geo: new THREE.SphereGeometry(0.024, 16, 12), matrix: M4(0, -0.0625, -0.0905, 0, 0, 0, 1.0, 0.20, 0.42), color: LIP });
+  headParts.push({ geo: new THREE.BoxGeometry(0.030, 0.0045, 0.006), matrix: M4(0, -0.0555, -0.0965), color: 0x8f3b34 });
   head.add(new THREE.Mesh(mergeParts(headParts), bodyMat));
 
   /* eyes: white + iris + pupil, glossy */
   const eyeParts = [];
   for (const sx of [-1, 1]) {
-    eyeParts.push({ geo: new THREE.SphereGeometry(0.0240, 16, 12), matrix: M4(sx * 0.046, 0.012, -0.094, 0, 0, 0, 1, 1.05, 0.50), color: 0xfcfaf6 });
-    eyeParts.push({ geo: new THREE.SphereGeometry(0.0130, 14, 10), matrix: M4(sx * 0.046, 0.010, -0.109, 0, 0, 0, 1, 1, 0.52), color: 0x3f2415 });
-    eyeParts.push({ geo: new THREE.SphereGeometry(0.0060, 10, 8), matrix: M4(sx * 0.046, 0.010, -0.116, 0, 0, 0, 1, 1, 0.52), color: 0x120c09 });
+    eyeParts.push({ geo: new THREE.SphereGeometry(0.0135, 16, 12), matrix: M4(sx * 0.045, 0.012, -0.0985, 0, 0, 0, 1, 0.95, 0.45), color: 0xfcfaf6 });
+    eyeParts.push({ geo: new THREE.SphereGeometry(0.0080, 14, 10), matrix: M4(sx * 0.045, 0.0105, -0.1055, 0, 0, 0, 1, 1, 0.45), color: 0x3f2415 });
+    eyeParts.push({ geo: new THREE.SphereGeometry(0.0042, 10, 8), matrix: M4(sx * 0.045, 0.0105, -0.1095, 0, 0, 0, 1, 1, 0.45), color: 0x120c09 });
+    eyeParts.push({ geo: new THREE.BoxGeometry(0.029, 0.0042, 0.008), matrix: M4(sx * 0.045, 0.0225, -0.1005, 0, sx * 0.08, sx * 0.11), color: 0x2a1c17 });
   }
   head.add(new THREE.Mesh(mergeParts(eyeParts), eyeMat));
 
@@ -1844,7 +1867,7 @@ function updateHud() {
   }
   if (el.boostBar) {
     const p = THREE.MathUtils.clamp((state.speed - CFG.speedStart) / (CFG.speedMax - CFG.speedStart), 0, 1);
-    el.boostBar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    el.boostBar.style.transform = 'scaleX(' + (0.10 + 0.90 * p).toFixed(3) + ')';
   }
 }
 function popCoins() {
@@ -2001,10 +2024,10 @@ function updateCamera(dt, instant) {
     return;
   }
 
-  const tx = show ? 1.78 : 0;
-  const ty = show ? 1.68 : CAM_Y;
-  const tz = show ? -3.05 : CAM_Z;
-  const lx = 0, ly = show ? 1.02 : 1.0, lz = show ? 0.05 : -6.5;
+  const tx = show ? 0.92 : 0;
+  const ty = show ? 1.62 : CAM_Y;
+  const tz = show ? 4.35 : CAM_Z;
+  const lx = 0, ly = show ? 1.08 : 1.0, lz = show ? -2.2 : -6.5;
 
   const k = instant ? 1 : 1 - Math.exp(-dt * 7.5);
   camera.position.x += (tx - camera.position.x) * k;
@@ -2233,7 +2256,9 @@ function update(dt) {
   }
   state.lean += (0 - state.lean) * Math.min(1, dt * 6);
   player.rotation.z = -state.lean * 0.18;
-  player.rotation.y = -state.lean * 0.25;
+  const wantFace = state.mode === 'ready' ? Math.PI : 0;
+  state.face = state.face === undefined ? wantFace : state.face + (wantFace - state.face) * Math.min(1, dt * 6);
+  player.rotation.y = state.face - state.lean * 0.25;
 
   // shadow under player
   const sh = P.shadow;
