@@ -83,6 +83,10 @@ scene.add(neonA);
 const neonB = new THREE.PointLight(0x35e6ff, 22, 24, 2);
 neonB.position.set(4.4, 2.4, -15);
 scene.add(neonB);
+/* soft key from the start-screen camera side, so her face reads against the lit horizon */
+const faceKey = new THREE.PointLight(0xffe6cf, 0, 9, 2);
+faceKey.position.set(0.30, 2.05, 4.1);
+scene.add(faceKey);
 
 /* ---------------- material cache ---------------- */
 const matCache = new Map();
@@ -685,12 +689,6 @@ function makeBoard() {
     { geo: new THREE.CylinderGeometry(0.10, 0.14, y, 6), matrix: M4(0, y / 2, 0), color: 0x141826 },
   ];
   g.add(new THREE.Mesh(mergeParts(parts), neonVC));
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(w * 2.3, h * 2.6), new THREE.MeshBasicMaterial({
-    map: glowHaloTex, color: col, transparent: true, opacity: 0.75,
-    blending: THREE.AdditiveBlending, depthWrite: false, fog: true,
-  }));
-  halo.position.set(0, y, -0.12);
-  g.add(halo);
   return g;
 }
 
@@ -715,15 +713,19 @@ propBuilders.tower = makeTower;
 propBuilders.board = makeBoard;
 propBuilders.neonlamp = makeNeonLamp;
 
-const NEON_KINDS = ['tower', 'tower', 'tower', 'board', 'board', 'board', 'neonlamp', 'neonlamp'];
 function initNeonProps() {
-  let z = -175;
+  let z = -175, row = 0;
   while (z < CFG.killZ + 20) {
     for (const side of [-1, 1]) {
-      const kind = NEON_KINDS[(Math.random() * NEON_KINDS.length) | 0];
-      spawnProp(kind, side, z + (Math.random() - 0.5) * 5, 'neon');
+      const k = (row + (side > 0 ? 1 : 0)) % 3;
+      let kind;
+      if (k === 0) kind = 'board';                       // a board every third row, alternating sides
+      else if (k === 1) kind = 'tower';
+      else kind = row % 2 === 0 ? 'neonlamp' : 'tower';
+      spawnProp(kind, side, z + (Math.random() - 0.5) * 4.5, 'neon');
     }
-    z += 12;
+    z += 11;
+    row++;
   }
 }
 initNeonProps();
@@ -2001,6 +2003,7 @@ function updateCamera(dt, instant) {
   camera.fov = THREE.MathUtils.clamp(wantFov, 52, 82);
 
   const show = state.mode === 'ready';
+  faceKey.intensity = show ? 14 : 0;
 
   /* with the wardrobe open, fit the whole character into the band above the sheet */
   if (garage.open) {
