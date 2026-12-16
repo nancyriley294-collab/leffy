@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0d18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="ليفي — لعبة جري ثلاثية الأبعاد في شوارع القاهرة">
+<meta name="description" content="ليفي — لعبة جري ثلاثية الأبعاد في مدينة النيون">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d18'/%3E%3Ccircle cx='32' cy='28' r='15' fill='%23ffc93c'/%3E%3Crect x='28' y='40' width='8' height='16' rx='3' fill='%2318b3a3'/%3E%3C/svg%3E">
 <title>Leffy — ليفي</title>
 <style>
@@ -41,19 +41,42 @@
   /* ---------- HUD ---------- */
   #hud{
     position:absolute;top:0;left:0;right:0;
-    display:flex;justify-content:space-between;align-items:flex-start;
+    display:flex;flex-direction:column;gap:6px;
     padding:calc(9px + env(safe-area-inset-top)) 11px 0;
     pointer-events:none;opacity:0;transition:opacity .25s ease;
     font-variant-numeric:tabular-nums;
   }
   #hud.on{opacity:1}
+  .hudTop,.hudBot{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .pill{
     display:flex;align-items:center;gap:7px;
-    background:rgba(10,13,26,.42);
-    border:1px solid rgba(255,255,255,.14);
+    background:linear-gradient(180deg,rgba(12,14,32,.78),rgba(8,9,22,.60));
+    border:1px solid rgba(80,230,255,.50);
     border-radius:999px;padding:6px 13px;
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    box-shadow:0 4px 16px rgba(0,0,0,.22);
+    color:#e2fbff;
+    box-shadow:0 0 14px rgba(51,230,255,.30), inset 0 0 10px rgba(51,230,255,.16);
+    text-shadow:0 0 8px rgba(80,230,255,.80);
+  }
+  .pill.coin{
+    border-color:rgba(255,110,190,.55);color:#ffdcf0;
+    box-shadow:0 0 14px rgba(255,62,165,.32), inset 0 0 10px rgba(255,62,165,.18);
+    text-shadow:0 0 8px rgba(255,110,190,.85);
+  }
+  .pill.mini{padding:4px 11px;font-size:13px;font-weight:800}
+  .pill.mini small{font-size:10px;opacity:.72;margin-inline-start:3px}
+  .statPanel{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+  #boostWrap{
+    position:relative;height:9px;border-radius:999px;
+    background:rgba(6,8,20,.75);border:1px solid rgba(255,110,190,.45);
+    box-shadow:0 0 12px rgba(255,62,165,.25), inset 0 0 8px rgba(0,0,0,.55);
+    overflow:hidden;
+  }
+  #boostBar{
+    position:absolute;inset:1.5px;border-radius:999px;
+    transform:scaleX(0);transform-origin:right center;
+    background:linear-gradient(270deg,#33e6ff,#ff3ea5);
+    box-shadow:0 0 12px rgba(51,230,255,.75);
+    transition:transform .18s linear;
   }
   #score{font-size:19px;font-weight:800;letter-spacing:.4px;line-height:1.1}
   #score small{font-size:10.5px;font-weight:600;opacity:.62;margin-inline-start:3px}
@@ -202,6 +225,52 @@
     position:absolute;inset:0;display:none;align-items:center;justify-content:center;
     padding:24px;background:#0b0d18;color:#ffd7d2;font-size:15px;line-height:1.7;text-align:center;z-index:30;
   }
+
+  /* ---------- garage / customization ---------- */
+  #customBtn{font-size:14px;padding:10px 22px;min-width:0;background:linear-gradient(180deg,#f8e8ff,#d9b7ff);box-shadow:0 4px 0 #7751a0,0 10px 20px rgba(0,0,0,.35)}
+  #bikeBtn{
+    position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:7;
+    display:none;border:1px solid rgba(255,255,255,.24);border-radius:999px;
+    padding:11px 20px;background:linear-gradient(180deg,#ffdf79,#ffad25);
+    color:#281a08;font:900 14px system-ui;box-shadow:0 5px 0 #995b0b,0 8px 22px #0007;
+  }
+  #customPanel{
+    position:absolute;z-index:12;inset:auto 12px 14px;max-width:430px;margin:auto;
+    padding:18px;border:1px solid #ffffff2b;border-radius:24px;
+    background:linear-gradient(160deg,#242943f5,#111525f7);
+    box-shadow:0 18px 55px #000b;backdrop-filter:blur(16px);
+    transition:opacity .2s ease,transform .2s ease;
+  }
+  #customPanel.hide{display:none}
+  #customPanel h2{font-size:18px;margin:0 0 12px}
+  #customPanel h3{font-size:13px;color:#cbd2e8;margin:12px 0 8px}
+  .choiceRow{display:flex;gap:8px;flex-wrap:wrap}
+  .choice{
+    flex:1;min-width:82px;border:1px solid #ffffff2b;border-radius:14px;
+    padding:10px 8px;background:#ffffff10;color:#fff;font:700 12px inherit;
+  }
+  .choice.selected{border-color:#ffc93c;background:#ffc93c22;box-shadow:inset 0 0 0 1px #ffc93c}
+  .panelActions{display:flex;gap:8px;margin-top:12px}
+  #panelPlay,#closeCustom{flex:1;border:0;border-radius:14px;padding:11px;font:900 14px inherit;color:#241707}
+  #panelPlay{background:linear-gradient(180deg,#ffe07a,#ffc02e 58%,#f39a10);box-shadow:0 3px 0 #a35c00}
+  #closeCustom{background:#e7ecf7;color:#1a1f33}
+  body.garage-open #playBtn,
+  body.garage-open .hint,
+  body.garage-open #customBtn{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease}
+  .titleBlock{transition:opacity .18s ease}
+  body.garage-open .titleBlock{opacity:0;visibility:hidden}
+  body.garage-open #customPanel{padding:14px 16px 16px}
+  body.garage-open #customPanel h2{font-size:16px;margin-bottom:8px}
+  body.garage-open #customPanel h3{margin:8px 0 6px}
+  @media(max-height:650px){
+    #customPanel{bottom:8px;padding:10px 12px 12px;border-radius:18px}
+    #customPanel h2{font-size:14px;margin:0 0 6px}
+    #customPanel h3{margin:6px 0 4px;font-size:12px}
+    .choice{padding:7px 6px;font-size:11px;min-width:70px}
+    .panelActions{margin-top:8px}
+    #panelPlay,#closeCustom{padding:9px;font-size:13px}
+  }
+
   @media (max-height:620px){
     .logo{font-size:42px}
     .logo-ar{font-size:20px}
@@ -217,8 +286,17 @@
     <canvas id="c"></canvas>
 
     <div id="hud">
-      <div class="pill"><span id="score">0<small>نقطة</small></span></div>
-      <div class="pill" id="coinWrap"><span class="coinIcon"></span><span id="coins">0</span></div>
+      <div class="hudTop">
+        <div class="statPanel">
+          <div class="pill"><span id="score">0<small>نقطة</small></span></div>
+          <div id="boostWrap"><div id="boostBar"></div></div>
+        </div>
+        <div class="pill coin" id="coinWrap"><span class="coinIcon"></span><span id="coins">0</span></div>
+      </div>
+      <div class="hudBot">
+        <div class="pill mini"><span id="dist">0</span><small>م</small></div>
+        <div class="pill mini"><small>مستوى</small><span id="level">1</span></div>
+      </div>
     </div>
 
     <div id="toggles">
@@ -244,14 +322,37 @@
       <div class="titleBlock">
         <h1 class="logo" dir="ltr">Leffy</h1>
         <p class="logo-ar">ليفي</p>
-        <p class="tagline">اجري في طريق القاهرة السريع… واجمع العملات</p>
+        <p class="tagline">اجري في شوارع النيون… واجمع العملات</p>
       </div>
       <div class="bottomBlock">
+        <button id="customBtn" class="btn">✨ خصّصي ليفي</button>
         <button id="playBtn" class="btn"><span class="tri"></span>العب</button>
         <p class="hint"><b>اسحب</b> يمين / شمال للحارة &nbsp;•&nbsp; لفوق نطة &nbsp;•&nbsp; لتحت انزلاق</p>
         <div class="keys">
           على الكمبيوتر: <span class="kbd">←</span><span class="kbd">→</span><span class="kbd">↑</span><span class="kbd">↓</span>
         </div>
+      </div>
+    </section>
+
+    <button id="bikeBtn" type="button">🏍️ اركبي</button>
+    <section id="customPanel" class="hide" aria-label="تخصيص الشخصية">
+      <h2>✨ دولاب ليفي</h2>
+      <h3>اختاري اللوك</h3>
+      <div class="choiceRow">
+        <button class="choice selected" data-outfit>الأساسي</button>
+        <button class="choice" data-outfit>وردي</button>
+        <button class="choice" data-outfit>بنفسجي</button>
+        <button class="choice" data-outfit>ذهبي</button>
+      </div>
+      <h3>المكياج</h3>
+      <div class="choiceRow">
+        <button class="choice selected" data-makeup>طبيعي</button>
+        <button class="choice" data-makeup>سهرة</button>
+        <button class="choice" data-makeup>بدون</button>
+      </div>
+      <div class="panelActions">
+        <button id="panelPlay" type="button">▶ العب</button>
+        <button id="closeCustom" type="button">تم</button>
       </div>
     </section>
 
