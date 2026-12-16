@@ -83,6 +83,16 @@ scene.add(neonA);
 const neonB = new THREE.PointLight(0x35e6ff, 22, 24, 2);
 neonB.position.set(4.4, 2.4, -15);
 scene.add(neonB);
+/* garage preview lights: key on her front, pink rim from behind, so the outfit reads on the dark road */
+const charKey = new THREE.PointLight(0xfff1e4, 0, 8.0, 2);
+charKey.position.set(0.75, 2.15, -3.3);
+scene.add(charKey);
+const charRim = new THREE.PointLight(0xff5ea8, 0, 6.5, 2);
+charRim.position.set(-1.05, 2.25, 1.55);
+scene.add(charRim);
+const charTop = new THREE.PointLight(0xffdcc0, 0, 6.0, 2);
+charTop.position.set(0, 3.0, -1.1);
+scene.add(charTop);
 /* soft key from the start-screen camera side, so her face reads against the lit horizon */
 const faceKey = new THREE.PointLight(0xffe6cf, 0, 9, 2);
 faceKey.position.set(0.30, 2.05, 4.1);
@@ -826,7 +836,7 @@ setEnvironment('neon');
    13 meshes for the whole character.
    ============================================================ */
 const SKIN = 0xe9b489, SKIN_DK = 0xd79a6c, HAIR = 0x2c1d18, SHIRT = 0x1fb6a6, SHIRT_DK = 0x159d90,
-      JEANS = 0x35619c, JEANS_DK = 0x2a4d80, SHOE = 0xf8f5ef, SOLE = 0xe8634c, LIP = 0xc2564a, BROW = 0x2a1c17;
+      JEANS = 0x3a3a43, JEANS_DK = 0x2a2a31, SHOE = 0xf8f5ef, SOLE = 0xe8634c, LIP = 0xc0707a, BROW = 0x2a1c17;
 
 const bodyMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.87, metalness: 0.02 });
 const hairMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.40, metalness: 0.06 });
@@ -852,29 +862,29 @@ function buildPlayer() {
   root.add(body);
 
   const hips = new THREE.Group();
-  hips.position.y = 0.95;
+  hips.position.y = 1.12;
   body.add(hips);
 
   /* ---------------- torso: pelvis, shirt, shoulders, neck ---------------- */
   const torsoParts = [];
   torsoParts.push({
-    geo: latheGeo([[-0.10, 0.098], [-0.05, 0.128], [0.02, 0.138], [0.07, 0.128]], 20),
+    geo: latheGeo([[-0.10, 0.088], [-0.05, 0.114], [0.02, 0.122], [0.07, 0.113]], 20),
     matrix: M4(0, 0, 0, 0, 0, 0, 1, 1, 0.80), color: JEANS
   });
   torsoParts.push({
-    geo: latheGeo([[0.05, 0.126], [0.12, 0.106], [0.21, 0.114], [0.31, 0.136], [0.40, 0.146], [0.45, 0.124]], 22),
-    matrix: M4(0, 0, 0, 0, 0, 0, 1, 1, 0.76), color: SHIRT
+    geo: latheGeo([[0.05, 0.113], [0.12, 0.096], [0.21, 0.103], [0.31, 0.122], [0.40, 0.130], [0.45, 0.112]], 22),
+    matrix: M4(0, 0, 0, 0, 0, 0, 1, 1, 0.76), color: SKIN
   });
   for (const sx of [-1, 1]) {
-    torsoParts.push({ geo: new THREE.SphereGeometry(0.054, 14, 10), matrix: M4(sx * 0.136, 0.428, 0, 0, 0, 0, 1, 0.94, 0.92), color: SHIRT });
+    torsoParts.push({ geo: new THREE.SphereGeometry(0.050, 14, 10), matrix: M4(sx * 0.122, 0.428, 0, 0, 0, 0, 1, 0.94, 0.92), color: SKIN });
   }
   torsoParts.push({ geo: new THREE.CylinderGeometry(0.042, 0.05, 0.10, 12), matrix: M4(0, 0.50, 0.004), color: SKIN });
-  torsoParts.push({ geo: new THREE.TorusGeometry(0.052, 0.011, 6, 16), matrix: M4(0, 0.468, 0.004, Math.PI / 2, 0, 0), color: SHIRT_DK });
+  torsoParts.push({ geo: new THREE.TorusGeometry(0.050, 0.010, 6, 16), matrix: M4(0, 0.468, 0.004, Math.PI / 2, 0, 0), color: SKIN });
   // waist band
-  torsoParts.push({ geo: new THREE.CylinderGeometry(0.132, 0.130, 0.022, 20), matrix: M4(0, 0.062, 0, 0, 0, 0, 1, 1, 0.80), color: JEANS_DK });
+  torsoParts.push({ geo: new THREE.CylinderGeometry(0.118, 0.116, 0.022, 20), matrix: M4(0, 0.062, 0, 0, 0, 0, 1, 1, 0.80), color: JEANS_DK });
   // closed seat of the shorts, so no body shows through the garment from below
-  torsoParts.push({ geo: new THREE.CylinderGeometry(0.104, 0.088, 0.10, 20), matrix: M4(0, -0.052, 0, 0, 0, 0, 1, 1, 0.86), color: JEANS });
-  torsoParts.push({ geo: new THREE.SphereGeometry(0.090, 18, 12), matrix: M4(0, -0.100, 0, 0, 0, 0, 1.06, 0.62, 0.90), color: JEANS });
+  torsoParts.push({ geo: new THREE.CylinderGeometry(0.093, 0.079, 0.10, 20), matrix: M4(0, -0.052, 0, 0, 0, 0, 1, 1, 0.86), color: JEANS });
+  torsoParts.push({ geo: new THREE.SphereGeometry(0.081, 18, 12), matrix: M4(0, -0.100, 0, 0, 0, 0, 1.06, 0.62, 0.90), color: JEANS });
 
   const chest = new THREE.Group();
   chest.add(new THREE.Mesh(mergeParts(torsoParts), bodyMat));
@@ -886,11 +896,11 @@ function buildPlayer() {
   chest.add(head);
 
   const headParts = [];
-  headParts.push({ geo: new THREE.SphereGeometry(0.118, 22, 18), matrix: M4(0, 0.018, 0, 0, 0, 0, 0.95, 1.02, 0.96), color: SKIN });
-  headParts.push({ geo: new THREE.SphereGeometry(0.080, 18, 14), matrix: M4(0, -0.050, -0.012, 0, 0, 0, 0.94, 0.86, 0.96), color: SKIN });
+  headParts.push({ geo: new THREE.SphereGeometry(0.112, 22, 18), matrix: M4(0, 0.018, 0, 0, 0, 0, 0.95, 1.02, 0.96), color: SKIN });
+  headParts.push({ geo: new THREE.SphereGeometry(0.076, 18, 14), matrix: M4(0, -0.050, -0.012, 0, 0, 0, 0.94, 0.86, 0.96), color: SKIN });
   for (const sx of [-1, 1]) {
     headParts.push({ geo: new THREE.SphereGeometry(0.030, 10, 8), matrix: M4(sx * 0.108, -0.002, 0.012, 0, 0, 0, 0.5, 1.05, 0.85), color: SKIN });
-    headParts.push({ geo: new THREE.BoxGeometry(0.044, 0.0075, 0.010), matrix: M4(sx * 0.045, 0.043, -0.098, 0, sx * 0.10, sx * 0.12), color: BROW });
+    headParts.push({ geo: new THREE.BoxGeometry(0.040, 0.0072, 0.010), matrix: M4(sx * 0.045, 0.0435, -0.0985, 0, sx * 0.10, sx * 0.07), color: BROW });
   }
   headParts.push({ geo: new THREE.SphereGeometry(0.0135, 12, 10), matrix: M4(0, -0.021, -0.1035, 0, 0, 0, 0.80, 1.10, 0.80), color: SKIN_DK });
   headParts.push({ geo: new THREE.SphereGeometry(0.024, 16, 12), matrix: M4(0, -0.0625, -0.0905, 0, 0, 0, 1.0, 0.20, 0.42), color: LIP });
@@ -900,21 +910,63 @@ function buildPlayer() {
   /* eyes: white + iris + pupil, glossy */
   const eyeParts = [];
   for (const sx of [-1, 1]) {
-    eyeParts.push({ geo: new THREE.SphereGeometry(0.0135, 16, 12), matrix: M4(sx * 0.045, 0.012, -0.0985, 0, 0, 0, 1, 0.95, 0.45), color: 0xfcfaf6 });
-    eyeParts.push({ geo: new THREE.SphereGeometry(0.0080, 14, 10), matrix: M4(sx * 0.045, 0.0105, -0.1055, 0, 0, 0, 1, 1, 0.45), color: 0x3f2415 });
+    eyeParts.push({ geo: new THREE.SphereGeometry(0.0135, 16, 12), matrix: M4(sx * 0.045, 0.012, -0.0985, 0, 0, 0, 1, 0.95, 0.45), color: 0xf4ece2 });
+    eyeParts.push({ geo: new THREE.SphereGeometry(0.0094, 14, 10), matrix: M4(sx * 0.045, 0.0105, -0.1045, 0, 0, 0, 1, 1, 0.45), color: 0x33200f });
     eyeParts.push({ geo: new THREE.SphereGeometry(0.0042, 10, 8), matrix: M4(sx * 0.045, 0.0105, -0.1095, 0, 0, 0, 1, 1, 0.45), color: 0x120c09 });
-    eyeParts.push({ geo: new THREE.BoxGeometry(0.029, 0.0042, 0.008), matrix: M4(sx * 0.045, 0.0225, -0.1005, 0, sx * 0.08, sx * 0.11), color: 0x2a1c17 });
+    eyeParts.push({ geo: new THREE.BoxGeometry(0.029, 0.0042, 0.008), matrix: M4(sx * 0.045, 0.0225, -0.1005, 0, sx * 0.08, sx * 0.09), color: 0x2a1c17 });
+    /* winged liner: a small flick at the outer corner */
+    eyeParts.push({ geo: new THREE.BoxGeometry(0.016, 0.0032, 0.006), matrix: M4(sx * 0.062, 0.0255, -0.0965, 0, 0, sx * 0.55), color: 0x1b1214 });
+    eyeParts.push({ geo: new THREE.BoxGeometry(0.020, 0.0028, 0.006), matrix: M4(sx * 0.048, 0.0155, -0.1015, 0, 0, sx * 0.05), color: 0x1b1214 });
   }
   head.add(new THREE.Mesh(mergeParts(eyeParts), eyeMat));
 
   /* hair: cap at the hairline, fringe, back mass, side locks */
+  const HAIR_HI = 0x3d2a22;
   const hairParts = [];
-  hairParts.push({ geo: new THREE.SphereGeometry(0.126, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.50), matrix: M4(0, 0.030, 0.004, 0.30, 0, 0), color: HAIR });
-  hairParts.push({ geo: new THREE.SphereGeometry(0.104, 16, 12), matrix: M4(0, -0.004, 0.048, 0, 0, 0, 1.0, 0.94, 0.86), color: HAIR });
-  hairParts.push({ geo: new THREE.SphereGeometry(0.058, 14, 10), matrix: M4(0.022, 0.092, -0.072, 0, 0, 0, 1.35, 0.42, 0.62), color: HAIR });
-  for (const sx of [-1, 1]) {
-    hairParts.push({ geo: new THREE.SphereGeometry(0.034, 10, 8), matrix: M4(sx * 0.099, -0.036, -0.016, 0, 0, 0, 0.62, 1.60, 0.85), color: HAIR });
+  /* cap over the skull, pulled back off the forehead */
+  hairParts.push({ geo: new THREE.SphereGeometry(0.121, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), matrix: M4(0, 0.030, 0.006, 0.34, 0, 0), color: HAIR });
+  /* volume on top: the swept-up mass of the updo */
+  hairParts.push({ geo: new THREE.SphereGeometry(0.112, 18, 14), matrix: M4(0, 0.086, 0.010, 0, 0, 0, 1.04, 0.60, 0.98), color: HAIR });
+  hairParts.push({ geo: new THREE.SphereGeometry(0.086, 16, 12), matrix: M4(-0.018, 0.130, 0.006, 0, 0, 0.22, 1.02, 0.56, 0.92), color: HAIR });
+  /* extra crown volume so the updo has a soft mass instead of a cap */
+  hairParts.push({ geo: new THREE.SphereGeometry(0.100, 18, 14), matrix: M4(-0.006, 0.104, 0.028, 0.10, 0, 0.12, 1.08, 0.74, 1.00), color: HAIR });
+  hairParts.push({ geo: new THREE.SphereGeometry(0.062, 14, 10), matrix: M4(0.034, 0.126, 0.030, 0, 0, -0.30, 1.02, 0.66, 0.94), color: HAIR_HI });
+  /* bun at the crown-back */
+  hairParts.push({ geo: new THREE.SphereGeometry(0.060, 16, 12), matrix: M4(0.004, 0.196, 0.044, 0.26, 0, 0.10, 1.02, 0.98, 1.0), color: HAIR });
+  hairParts.push({ geo: new THREE.SphereGeometry(0.040, 14, 10), matrix: M4(-0.040, 0.212, 0.050, 0, 0, 0.32, 1.0, 0.92, 1.0), color: HAIR_HI });
+  hairParts.push({ geo: new THREE.SphereGeometry(0.032, 12, 10), matrix: M4(0.044, 0.220, 0.054, 0, 0, -0.26, 1.0, 0.90, 1.0), color: HAIR });
+  /* the twist where the hair is gathered */
+  hairParts.push({ geo: new THREE.TorusGeometry(0.030, 0.010, 6, 12), matrix: M4(0.006, 0.152, 0.050, 1.20, 0, 0.20), color: HAIR_HI });
+  /* wavy sweep lines across the top so the volume reads as hair, not a helmet */
+  for (let i = 0; i < 3; i++) {
+    hairParts.push({
+      geo: new THREE.CylinderGeometry(0.013, 0.020, 0.150, 8),
+      matrix: M4(-0.030 + i * 0.030, 0.108, -0.026 + i * 0.020, 1.15, 0, -0.35 + i * 0.18),
+      color: i === 1 ? HAIR_HI : HAIR,
+    });
   }
+  /* swept fringe so the hairline is not a hard line across the forehead */
+  hairParts.push({ geo: new THREE.SphereGeometry(0.058, 14, 10), matrix: M4(0.024, 0.052, -0.062, 0.30, 0.20, 0.30, 1.15, 0.40, 0.72), color: HAIR });
+  hairParts.push({ geo: new THREE.SphereGeometry(0.044, 12, 10), matrix: M4(-0.040, 0.058, -0.052, 0.24, -0.15, -0.35, 1.05, 0.34, 0.62), color: HAIR_HI });
+  /* loose strands framing the face on both sides */
+  /* face-framing strands: two flat tapered ribbons per side that hug the head down to the jaw */
+  const strandSpecs = [
+    { x: 0.098, y: 0.048, z: -0.060, len: 0.120, tilt: 0.10, roll: 0.10 },
+    { x: 0.106, y: 0.042, z: -0.014, len: 0.148, tilt: 0.05, roll: -0.05 },
+  ];
+  for (const sx of [-1, 1]) {
+    for (const sp of strandSpecs) {
+      hairParts.push({
+        geo: new THREE.CylinderGeometry(0.022, 0.005, sp.len, 6),
+        matrix: M4(sx * sp.x, sp.y - sp.len / 2, sp.z, sp.tilt * 0.4, 0, sx * sp.roll, 1, 1, 0.32),
+        color: sp.len > 0.14 ? HAIR_HI : HAIR,
+      });
+    }
+    /* side lock */
+    hairParts.push({ geo: new THREE.SphereGeometry(0.030, 10, 8), matrix: M4(sx * 0.096, -0.040, -0.010, 0, 0, 0, 0.58, 1.55, 0.80), color: HAIR });
+  }
+  /* back mass below the bun */
+  hairParts.push({ geo: new THREE.SphereGeometry(0.098, 16, 12), matrix: M4(0, -0.006, 0.052, 0, 0, 0, 0.96, 0.92, 0.84), color: HAIR });
   head.add(new THREE.Mesh(mergeParts(hairParts), hairMat));
 
   /* ponytail: own group so it can swing */
@@ -938,41 +990,51 @@ function buildPlayer() {
     return new THREE.Mesh(mergeParts(parts), bodyMat);
   }
 
-  const thighTop = 0.094, thighBot = 0.070, thighLen = 0.43;
-  const shinTop = 0.068, shinBot = 0.044, shinLen = 0.40;
+  const thighTop = 0.082, thighBot = 0.062, thighLen = 0.52;
+  const shinTop = 0.058, shinBot = 0.040, shinLen = 0.48;
 
-  function makeThigh() {
+  function makeThigh(side) {
     return segment(thighTop, thighBot, thighLen, SKIN, [
-      { geo: new THREE.SphereGeometry(thighTop + 0.024, 16, 12), matrix: M4(0, 0.052, 0, 0, 0, 0, 1, 0.85, 1), color: JEANS },
-      { geo: new THREE.CylinderGeometry(thighTop + 0.024, thighBot + 0.030, 0.26, 16, 1), matrix: M4(0, -0.076, 0), color: JEANS },
-      { geo: new THREE.CylinderGeometry(thighBot + 0.034, thighBot + 0.030, 0.020, 16, 1), matrix: M4(0, -0.196, 0), color: JEANS_DK },
+      /* baggy jean: hip block all the way to the knee, so no skin shows at the joint */
+      { geo: new THREE.SphereGeometry(thighTop + 0.008, 16, 12), matrix: M4(0, 0.028, 0, 0, 0, 0, 1.04, 0.90, 1.10), color: JEANS },
+      /* one continuous tube from hip past the knee, so there is no seam across the leg */
+      { geo: new THREE.CylinderGeometry(thighTop + 0.008, thighBot + 0.031, thighLen + 0.10, 18, 1), matrix: M4(0, -(thighLen + 0.10) / 2 + 0.05, 0, 0, 0, 0, 1.0, 1.0, 1.08), color: JEANS },
+      /* cargo pocket on the outer front of the thigh, where it shows from the front */
+      { geo: new THREE.BoxGeometry(0.050, 0.100, 0.028), matrix: M4(side * 0.060, -thighLen * 0.46, -0.080), color: JEANS_DK },
+      { geo: new THREE.BoxGeometry(0.054, 0.018, 0.024), matrix: M4(side * 0.060, -thighLen * 0.34, -0.082), color: 0x45454e },
     ]);
   }
   function makeShin() {
     return segment(shinTop, shinBot, shinLen, SKIN, [
-      { geo: new THREE.CylinderGeometry(shinBot + 0.006, shinBot + 0.003, 0.055, 12), matrix: M4(0, -0.372, 0), color: 0xf3f1ec },
-      { geo: new THREE.SphereGeometry(0.052, 14, 10), matrix: M4(0, -0.408, -0.040, 0, 0, 0, 0.80, 0.66, 1.55), color: SHOE },
-      { geo: new THREE.BoxGeometry(0.084, 0.030, 0.205), matrix: M4(0, -0.432, -0.040), color: SOLE },
-      { geo: new THREE.BoxGeometry(0.030, 0.010, 0.048), matrix: M4(0, -0.392, -0.072, 0.22, 0, 0), color: 0xd9d4c9 },
+      { geo: new THREE.CylinderGeometry(shinTop + 0.035, shinBot + 0.059, shinLen + 0.02, 18, 1), matrix: M4(0, -shinLen * 0.5, 0, 0, 0, 0, 1.0, 1.0, 1.08), color: JEANS },
+      /* frayed hem sitting on the sneaker */
+      { geo: new THREE.CylinderGeometry(shinBot + 0.061, shinBot + 0.055, 0.028, 18, 1), matrix: M4(0, -(shinLen - 0.002), 0, 0, 0, 0, 1.0, 1.0, 1.08), color: 0x3a3a42 },
+      { geo: new THREE.CylinderGeometry(shinBot + 0.010, shinBot + 0.007, 0.045, 12), matrix: M4(0, -(shinLen - 0.020), 0), color: 0xf3f1ec },
+      /* sneaker: white upper with a toe, a heel and a dark sole */
+      { geo: new THREE.BoxGeometry(0.096, 0.056, 0.200), matrix: M4(0, -(shinLen + 0.036), -0.034), color: SHOE },
+      { geo: new THREE.SphereGeometry(0.052, 14, 10), matrix: M4(0, -(shinLen + 0.040), -0.126, 0, 0, 0, 0.94, 0.80, 1.10), color: SHOE },
+      { geo: new THREE.SphereGeometry(0.048, 12, 10), matrix: M4(0, -(shinLen + 0.046), 0.056, 0, 0, 0, 0.96, 0.78, 0.80), color: SHOE },
+      { geo: new THREE.BoxGeometry(0.102, 0.020, 0.230), matrix: M4(0, -(shinLen + 0.066), -0.038), color: 0x24242a },
+      { geo: new THREE.BoxGeometry(0.030, 0.016, 0.062), matrix: M4(0, -(shinLen + 0.006), -0.062, 0.18, 0, 0), color: 0xe9e5dd },
     ]);
   }
   function makeUpperArm() {
-    return segment(0.056, 0.045, 0.28, SKIN, [
-      { geo: new THREE.SphereGeometry(0.073, 14, 12), matrix: M4(0, -0.005, 0, 0, 0, 0, 1, 0.92, 0.95), color: SHIRT },
-      { geo: new THREE.CylinderGeometry(0.072, 0.062, 0.165, 16, 1), matrix: M4(0, -0.082, 0), color: SHIRT },
-      { geo: new THREE.CylinderGeometry(0.063, 0.061, 0.016, 16, 1), matrix: M4(0, -0.168, 0), color: SHIRT_DK },
+    return segment(0.050, 0.041, 0.28, SKIN, [
+      { geo: new THREE.SphereGeometry(0.066, 14, 12), matrix: M4(0, -0.005, 0, 0, 0, 0, 1, 0.92, 0.95), color: SKIN },
+      { geo: new THREE.CylinderGeometry(0.065, 0.056, 0.165, 16, 1), matrix: M4(0, -0.082, 0), color: SKIN },
+      { geo: new THREE.CylinderGeometry(0.057, 0.055, 0.016, 16, 1), matrix: M4(0, -0.168, 0), color: SKIN_DK },
     ]);
   }
   function makeForearm() {
-    return segment(0.044, 0.032, 0.26, SKIN, [
-      { geo: new THREE.SphereGeometry(0.047, 12, 10), matrix: M4(0, -0.288, -0.006, 0, 0, 0, 0.80, 1.10, 0.58), color: SKIN },
+    return segment(0.040, 0.029, 0.26, SKIN, [
+      { geo: new THREE.SphereGeometry(0.043, 12, 10), matrix: M4(0, -0.288, -0.006, 0, 0, 0, 0.80, 1.10, 0.58), color: SKIN },
     ]);
   }
 
   function makeLeg(side) {
     const pivot = new THREE.Group();
-    pivot.position.set(side * 0.078, -0.030, 0);
-    pivot.add(makeThigh());
+    pivot.position.set(side * 0.094, -0.030, 0);
+    pivot.add(makeThigh(side));
     const joint = new THREE.Group();
     joint.position.y = -thighLen;
     joint.add(makeShin());
@@ -982,7 +1044,7 @@ function buildPlayer() {
   }
   function makeArm(side) {
     const pivot = new THREE.Group();
-    pivot.position.set(side * 0.146, 0.415, 0);
+    pivot.position.set(side * 0.132, 0.415, 0);
     pivot.add(makeUpperArm());
     const joint = new THREE.Group();
     joint.position.y = -0.28;
@@ -1011,10 +1073,57 @@ function buildPlayer() {
 
 const player = buildPlayer();
 player.position.set(0, 0, 0);
-player.scale.setScalar(1.18);
+player.scale.setScalar(1.11);
 scene.add(player);
 
 const P = player.userData;
+
+/* ---------------- the reference outfit: white butterfly tank, black biker jacket ---------------- */
+function butterfly(g, cx, cy, s, col, ys = 1) {
+  g.save();
+  g.translate(cx, cy);
+  g.scale(s, s * ys);
+  g.fillStyle = col;
+  for (const sx of [-1, 1]) {
+    g.beginPath();
+    g.moveTo(0, -6);
+    g.bezierCurveTo(sx * 26, -30, sx * 40, -6, sx * 10, 4);
+    g.bezierCurveTo(sx * 34, 8, sx * 22, 30, sx * 2, 12);
+    g.closePath();
+    g.fill();
+    g.beginPath();
+    g.moveTo(sx * 2, 6);
+    g.bezierCurveTo(sx * 18, 12, sx * 16, 26, sx * 3, 22);
+    g.closePath();
+    g.fill();
+  }
+  g.fillRect(-2, -12, 4, 26);
+  g.restore();
+}
+
+const tankTex = canvasTex(128, 128, (g, w, h) => {
+  g.fillStyle = '#f7f4ef'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(0,0,0,0.10)'; g.lineWidth = 2;
+  g.strokeRect(1, 1, w - 2, h - 2);
+  butterfly(g, w / 2, h * 0.30, 0.62, '#161219', 1.18);
+  g.strokeStyle = 'rgba(20,16,24,0.55)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(0, 2); g.lineTo(w, 2); g.stroke();
+});
+const tankMat = new THREE.MeshStandardMaterial({ map: tankTex, roughness: 0.85, metalness: 0.0, side: THREE.DoubleSide, emissive: 0x4a453f, emissiveIntensity: 1 });
+const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.130, 0.106, 0.360, 24, 1, true), tankMat);
+tank.scale.z = 0.82;
+tank.position.set(0, 0.266, 0);
+P.chest.add(tank);
+for (const sx of [-1, 1]) {
+  const strap = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.070, 0.014), tankMat);
+  strap.position.set(sx * 0.066, 0.462, -0.014);
+  strap.rotation.set(0.10, 0, sx * -0.26);
+  P.chest.add(strap);
+}
+
+const goldMat = new THREE.MeshStandardMaterial({ color: 0xd8a94a, roughness: 0.30, metalness: 0.85 });
+const chainMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.35, metalness: 0.80 });
+const bagMat = new THREE.MeshStandardMaterial({ color: 0x121218, roughness: 0.55, metalness: 0.05 });
 
 /* ---------------- Leffy garage: outfits, makeup and temporary bikes ---------------- */
 const cosmetics = {
@@ -1023,40 +1132,115 @@ const cosmetics = {
   rideTime: 0,
   rideDuration: 8,
 };
-const outfitColors = [0x1fb6a6, 0xe65b8a, 0x7456c8, 0xe6a52e];
+const outfitColors = [0x15151b, 0xe65b8a, 0x7456c8, 0xe6a52e];
 const outfitNames = ['اللوك الأساسي', 'وردي', 'بنفسجي', 'ذهبي'];
 const makeupNames = ['طبيعي', 'سهرة', 'بدون مكياج'];
-const jacketMat = new THREE.MeshStandardMaterial({ color: outfitColors[0], roughness: 0.62, metalness: 0.06 });
-const jacketTrimMat = new THREE.MeshStandardMaterial({ color: 0xf8e7c8, roughness: 0.5 });
-const jacketParts = [];
-/* a real jacket: shell around the torso, shoulder caps, collar, zip and sleeves on the arms */
-const jacketShell = new THREE.Mesh(new THREE.CylinderGeometry(0.154, 0.142, 0.30, 20, 1, true), jacketMat);
-jacketShell.scale.z = 0.80;
-jacketShell.position.set(0, 0.255, 0);
-P.chest.add(jacketShell); jacketParts.push(jacketShell);
+/* accessories: gold hoops, chain necklace with a pendant, quilted chain bag worn cross-body */
+const accParts = [];
 for (const sx of [-1, 1]) {
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.080, 14, 10), jacketMat);
-  cap.position.set(sx * 0.136, 0.398, 0);
-  cap.scale.set(1, 0.86, 0.92);
-  P.chest.add(cap); jacketParts.push(cap);
+  const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.021, 0.0035, 6, 14), goldMat);
+  hoop.position.set(sx * 0.100, -0.030, -0.004);
+  hoop.rotation.y = Math.PI / 2;
+  P.head.add(hoop); accParts.push(hoop);
 }
-const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.086, 0.072, 0.070, 18, 1, true), jacketMat);
- collar.position.set(0, 0.462, 0);
+const necklace = new THREE.Mesh(new THREE.TorusGeometry(0.050, 0.0028, 6, 20), chainMat);
+necklace.position.set(0, 0.452, -0.006);
+necklace.rotation.x = Math.PI / 2 - 0.18;
+P.chest.add(necklace); accParts.push(necklace);
+const pendant = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.022, 0.006), goldMat);
+pendant.position.set(0, 0.402, -0.086);
+P.chest.add(pendant); accParts.push(pendant);
+const bagBody = new THREE.Mesh(new THREE.BoxGeometry(0.090, 0.064, 0.034), bagMat);
+bagBody.position.set(0.098, 0.086, -0.052);
+bagBody.rotation.set(0.10, -0.28, 0.10);
+P.chest.add(bagBody); accParts.push(bagBody);
+const bagFlap = new THREE.Mesh(new THREE.BoxGeometry(0.092, 0.026, 0.038), bagMat);
+bagFlap.position.set(0.098, 0.112, -0.053);
+bagFlap.rotation.set(0.10, -0.28, 0.10);
+P.chest.add(bagFlap); accParts.push(bagFlap);
+const clasp = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.014, 0.008), goldMat);
+clasp.position.set(0.098, 0.100, -0.074);
+P.chest.add(clasp); accParts.push(clasp);
+/* bag chain: a short dark strap from the hip up over one shoulder, hugging the body */
+const strapA = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.240, 0.008), bagMat);
+strapA.position.set(0.100, 0.240, 0.028);
+strapA.rotation.set(0.0, 0.0, 0.30);
+P.chest.add(strapA); accParts.push(strapA);
+
+const jacketMat = new THREE.MeshStandardMaterial({ color: outfitColors[0], roughness: 0.42, metalness: 0.18 });
+const jacketTrimMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.30, metalness: 0.65 });
+const lapelMat = new THREE.MeshStandardMaterial({ color: 0x24242c, roughness: 0.26, metalness: 0.42 });
+const jacketParts = [];
+/* biker jacket worn off the shoulders: open shell, no shoulder caps, collar up, sleeves dropped down the arms */
+/* the body of the jacket covers her back and sides only, so the white tank runs down the centre front */
+const jacketBack = new THREE.Mesh(new THREE.CylinderGeometry(0.150, 0.144, 0.325, 20, 1, true, -Math.PI * 0.47, Math.PI * 0.94), jacketMat);
+jacketBack.scale.z = 0.86;
+jacketBack.position.set(0, 0.278, 0.006);
+P.chest.add(jacketBack); jacketParts.push(jacketBack);
+for (const sx of [-1, 1]) {
+  /* front panel hanging open down her side */
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(0.104, 0.292, 0.022), jacketMat);
+  panel.position.set(sx * 0.120, 0.288, -0.026);
+  panel.rotation.set(0.03, -sx * 0.92, sx * -0.02);
+  P.chest.add(panel); jacketParts.push(panel);
+  /* lapel: the folded edge of that panel, angled out over the tank */
+  /* notched lapel folded back over the chest, in a slightly shinier black so the fold catches light */
+  const lapel = new THREE.Mesh(new THREE.BoxGeometry(0.098, 0.168, 0.013), lapelMat);
+  lapel.position.set(sx * 0.084, 0.360, -0.086);
+  lapel.rotation.set(0.04, -sx * 1.34, sx * -0.30);
+  P.chest.add(lapel); jacketParts.push(lapel);
+  /* the notch: the upper corner of the lapel turned back */
+  const notch = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.058, 0.013), lapelMat);
+  notch.position.set(sx * 0.058, 0.424, -0.060);
+  notch.rotation.set(0.05, -sx * 1.34, sx * -0.66);
+  P.chest.add(notch); jacketParts.push(notch);
+  /* two silver studs at the lapel edge */
+  for (let i = 0; i < 2; i++) {
+    const stud = new THREE.Mesh(new THREE.SphereGeometry(0.0072, 8, 6), jacketTrimMat);
+    stud.position.set(sx * (0.084 - i * 0.006), 0.352 - i * 0.052, -0.094 + i * 0.004);
+    P.chest.add(stud); jacketParts.push(stud);
+  }
+  /* belt tab at the hem with a small buckle */
+  const tab = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.026, 0.016), lapelMat);
+  tab.position.set(sx * 0.104, 0.150, -0.048);
+  tab.rotation.set(0, -sx * 0.92, 0);
+  P.chest.add(tab); jacketParts.push(tab);
+  const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.022, 0.008), jacketTrimMat);
+  buckle.position.set(sx * 0.118, 0.150, -0.062);
+  buckle.rotation.set(0, -sx * 0.92, 0);
+  P.chest.add(buckle); jacketParts.push(buckle);
+}
+/* collar standing at the back of her neck */
+const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.106, 0.092, 0.098, 18, 1, true, -Math.PI * 0.44, Math.PI * 0.88), jacketMat);
+collar.position.set(0, 0.458, 0.012);
+collar.rotation.x = -0.12;
 P.chest.add(collar); jacketParts.push(collar);
-const collarTrim = new THREE.Mesh(new THREE.TorusGeometry(0.082, 0.008, 6, 18), jacketTrimMat);
-collarTrim.rotation.x = Math.PI / 2;
-collarTrim.position.set(0, 0.494, 0);
-P.chest.add(collarTrim); jacketParts.push(collarTrim);
-const jacketZip = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.290, 0.012), jacketTrimMat);
-jacketZip.position.set(0, 0.252, -0.124);
-P.chest.add(jacketZip); jacketParts.push(jacketZip);
+/* silver zip line down one panel edge */
+const zipLine = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.268, 0.010), jacketTrimMat);
+zipLine.position.set(0.080, 0.286, -0.080);
+zipLine.rotation.set(0.03, -0.92, 0);
+P.chest.add(zipLine); jacketParts.push(zipLine);
 for (const arm of [P.armL, P.armR]) {
-  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.080, 0.062, 0.275, 16, 1, true), jacketMat);
-  sleeve.position.set(0, -0.138, 0);
-  arm.pivot.add(sleeve); jacketParts.push(sleeve);
-  const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.009, 6, 16), jacketTrimMat);
-  cuff.rotation.x = Math.PI / 2;
-  cuff.position.set(0, -0.272, 0);
+  /* sleeve starts under the bare shoulder and runs down the arm as one piece with the body */
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.072, 14, 12), jacketMat);
+  cap.position.set(0, -0.062, 0);
+  cap.scale.set(1.0, 0.94, 1.0);
+  arm.pivot.add(cap); jacketParts.push(cap);
+  /* upper sleeve, tapering in toward the elbow */
+  const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.057, 0.215, 16, 1), jacketMat);
+  upper.position.set(0, -0.170, 0);
+  arm.pivot.add(upper); jacketParts.push(upper);
+  /* forearm sleeve, angled a few degrees so the arm reads bent */
+  const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.057, 0.047, 0.205, 16, 1), jacketMat);
+  lower.position.set(0, -0.372, -0.020);
+  lower.rotation.x = -0.14;
+  arm.pivot.add(lower); jacketParts.push(lower);
+  const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.057, 12, 10), jacketMat);
+  elbow.position.set(0, -0.272, 0);
+  arm.pivot.add(elbow); jacketParts.push(elbow);
+  const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.009, 6, 16), jacketTrimMat);
+  cuff.rotation.x = Math.PI / 2 - 0.14;
+  cuff.position.set(0, -0.472, -0.034);
   arm.pivot.add(cuff); jacketParts.push(cuff);
 }
 
@@ -1995,7 +2179,8 @@ window.addEventListener('focus', () => { last = performance.now(); AUDIO.resume(
 
 /* ---------------- camera ---------------- */
 const camLook = new THREE.Vector3(0, 1.0, -6.5);
-const CAM_Z = 8.5, CAM_Y = 3.95;
+const CAM_Z = 6.6, CAM_Y = 3.45;
+let camTargetZ = null;
 
 function updateCamera(dt, instant) {
   const aspect = camera.aspect;
@@ -2004,21 +2189,28 @@ function updateCamera(dt, instant) {
 
   const show = state.mode === 'ready';
   faceKey.intensity = show ? 14 : 0;
+  charKey.intensity = garage.open ? 26 : 0;
+  charRim.intensity = garage.open ? 13 : 0;
+  charTop.intensity = garage.open ? 12 : 0;
 
   /* with the wardrobe open, fit the whole character into the band above the sheet */
   if (garage.open) {
     const fovV = 46;
-    const H = 2.30;                                   // her height in world units
-    const band = Math.max(0.20, garage.top - 0.14);   // fraction of the screen she must fit in
-    const visibleH = (H / band) * 1.10;
-    const bandCentre = 0.10 + band / 2;
+    const H = 2.40;                                   // her height in world units
+    const bandTop = 0.055;                            // leave room for the sound buttons
+    const band = Math.max(0.24, garage.top - 0.03 - bandTop);   // the strip above the wardrobe sheet
+    const visibleH = (H / band) * 1.02;               // a hair of headroom
+    const bandCentre = bandTop + band / 2;
     const dist = visibleH / (2 * Math.tan(THREE.MathUtils.degToRad(fovV / 2)));
-    const lookY = 1.05 + visibleH * (bandCentre - 0.5);
+    const lookY = H * 0.5 + (bandCentre - 0.5) * visibleH;   // put her mid-body on the band centre
+    camTargetZ = -dist;
+    /* warm her up in the garage: the scene's cyan fill turns bare skin green otherwise */
+    fill.intensity = 0.26; sun.intensity = 0.95; neonA.intensity = 7; neonB.intensity = 5;
     camera.fov = fovV;
     const k0 = instant ? 1 : 1 - Math.exp(-dt * 7.5);
-    camera.position.x += (0.55 - camera.position.x) * k0;
+    camera.position.x += (0.34 - camera.position.x) * k0;
     camera.position.y += (1.18 - camera.position.y) * k0;
-    camera.position.z += (-dist - camera.position.z) * k0;
+    camera.position.z += (camTargetZ - camera.position.z) * k0;
     camLook.x += (0 - camLook.x) * k0;
     camLook.y += (lookY - camLook.y) * k0;
     camLook.z += (0 - camLook.z) * k0;
@@ -2027,6 +2219,8 @@ function updateCamera(dt, instant) {
     return;
   }
 
+  camTargetZ = null;
+  fill.intensity = 0.85; sun.intensity = 1.25; neonA.intensity = 22; neonB.intensity = 22;
   const tx = show ? 0.92 : 0;
   const ty = show ? 1.62 : CAM_Y;
   const tz = show ? 4.35 : CAM_Z;
@@ -2259,7 +2453,7 @@ function update(dt) {
   }
   state.lean += (0 - state.lean) * Math.min(1, dt * 6);
   player.rotation.z = -state.lean * 0.18;
-  const wantFace = state.mode === 'ready' ? Math.PI : 0;
+  const wantFace = (state.mode === 'ready' && !garage.open) ? Math.PI : 0;
   state.face = state.face === undefined ? wantFace : state.face + (wantFace - state.face) * Math.min(1, dt * 6);
   player.rotation.y = state.face - state.lean * 0.25;
 
@@ -2359,6 +2553,7 @@ window.__leffy = {
   },
   setPixelRatio(r) { renderer.setPixelRatio(r); resize(); return r; },
   setEnvironment,
+  get camera() { return { x: camera.position.x, y: camera.position.y, z: camera.position.z, fov: camera.fov, lookX: camLook.x, lookY: camLook.y, lookZ: camLook.z, top: garage.top, targetZ: camTargetZ }; },
   get environment() { return activeEnv; },
   setSpeed(v) { state.speed = v; },
   clearWorld,
