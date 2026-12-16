@@ -42,9 +42,10 @@
   #hud{
     position:absolute;top:0;left:0;right:0;
     display:flex;justify-content:flex-start;align-items:flex-start;
-    padding:calc(9px + env(safe-area-inset-top)) 11px 0;
+    padding:calc(9px + env(safe-area-inset-top)) 14px 0;
     pointer-events:none;opacity:0;transition:opacity .25s ease;
     font-variant-numeric:tabular-nums;
+    overflow:hidden;
   }
   #hud.on{opacity:1}
   .pillRow{display:flex;gap:6px;align-items:center}
@@ -64,18 +65,18 @@
   }
   .pill.mini{padding:4px 11px;font-size:13px;font-weight:800}
   .pill.mini small{font-size:10px;opacity:.72;margin-inline-start:3px}
-  .statPanel{display:flex;flex-direction:column;gap:5px;align-items:stretch;max-width:66vw}
+  .statPanel{display:flex;flex-direction:column;gap:5px;align-items:stretch;max-width:66vw;min-width:0;overflow:hidden}
   #boostWrap{
-    position:relative;height:9px;min-width:120px;border-radius:999px;
+    position:relative;height:9px;width:100%;max-width:100%;min-width:0;border-radius:999px;
     background:rgba(6,8,20,.75);border:1px solid rgba(255,110,190,.45);
-    box-shadow:0 0 12px rgba(255,62,165,.25), inset 0 0 8px rgba(0,0,0,.55);
+    box-shadow:0 0 5px rgba(255,62,165,.18), inset 0 0 8px rgba(0,0,0,.55);
     overflow:hidden;
   }
   #boostBar{
     position:absolute;inset:1.5px;border-radius:999px;
     transform:scaleX(0);transform-origin:right center;
     background:linear-gradient(270deg,#33e6ff,#ff3ea5);
-    box-shadow:0 0 12px rgba(51,230,255,.75);
+    box-shadow:0 0 6px rgba(51,230,255,.55);
     transition:transform .18s linear;
   }
   #score{font-size:19px;font-weight:800;letter-spacing:.4px;line-height:1.1}
