@@ -226,6 +226,128 @@
     padding:24px;background:#0b0d18;color:#ffd7d2;font-size:15px;line-height:1.7;text-align:center;z-index:30;
   }
 
+
+  /* ---------- Phase B garage ---------- */
+  #customPanel.garage{
+    position:fixed;inset:0;z-index:12;padding:0;border:0;background:none;
+    box-shadow:none;backdrop-filter:none;max-width:none;margin:0;
+    display:flex;flex-direction:column;justify-content:flex-start;
+    font-family:inherit;pointer-events:none;
+  }
+  #customPanel.garage > *{pointer-events:auto}
+  #customPanel.garage #gSheet{margin-top:auto}
+  body.garage-open #toggles{opacity:0;visibility:hidden;pointer-events:none}
+  .gTop{
+    direction:ltr;display:flex;align-items:center;gap:8px;
+    padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  }
+  .gBrand{display:flex;align-items:center;gap:5px;margin-inline-end:auto}
+  .gCrown{color:#ffd24a;font-size:14px;filter:drop-shadow(0 0 6px #ff9ad2aa)}
+  .gWord{font:900 19px/1 system-ui;letter-spacing:.5px;color:#fff;
+    background:linear-gradient(180deg,#fff,#ffc9ec);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .gIcon{
+    width:36px;height:36px;flex:0 0 auto;border-radius:12px;border:1px solid #ffffff2e;
+    background:#12142af0;color:#ffe8f7;font:700 17px/1 system-ui;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px #0007, inset 0 0 0 1px #ffffff10;
+  }
+  .gCur{display:flex;gap:6px}
+  .gPill{
+    display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+    background:#101228ee;border:1px solid #ffffff26;font:800 12px/1 system-ui;color:#fff;
+  }
+  .gPill.coins{border-color:#ffc93c66;box-shadow:0 0 12px #ffc93c33}
+  .gPill.gems{border-color:#ff5ec066;box-shadow:0 0 12px #ff3ea533}
+  .gPill .coinIcon{width:14px;height:14px}
+  .gemIcon{
+    width:14px;height:14px;flex:0 0 auto;transform:rotate(45deg);border-radius:3px;
+    background:linear-gradient(160deg,#ffd9f2,#ff5ec0 55%,#b32b86);
+    box-shadow:0 0 8px #ff3ea599, inset 0 0 0 1px #ffffff80;
+  }
+  .gSheet{
+    margin:auto 10px 8px;padding:10px 12px 12px;border-radius:24px;max-height:54vh;
+    background:linear-gradient(165deg,#1b1e36f2,#0d0f1ef7);
+    border:1px solid #ffffff26;
+    box-shadow:0 -10px 40px #000a, inset 0 0 0 1px #ffffff0d;
+    backdrop-filter:blur(14px);
+    display:flex;flex-direction:column;gap:9px;
+  }
+  .gHandle{width:42px;height:4px;border-radius:99px;background:#ffffff33;margin:0 auto 2px}
+  .gCatRow{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 4px;scroll-padding-inline:12px}
+  .gCatRow::-webkit-scrollbar{display:none}
+  .gCat{
+    flex:0 0 auto;border:1px solid #ffffff26;border-radius:999px;padding:7px 14px;
+    background:#ffffff0d;color:#dfe4f5;font:800 12px/1 system-ui;white-space:nowrap;
+  }
+  .gCat.selected{
+    background:linear-gradient(180deg,#ff8fd0,#ff3ea5);border-color:#ffb3e0;color:#2a0720;
+    box-shadow:0 4px 14px #ff3ea566;
+  }
+  .gGrid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+    max-height:26vh;overflow-y:auto;overscroll-behavior:contain;
+    padding:2px;scrollbar-width:none;
+  }
+  .gGrid::-webkit-scrollbar{display:none}
+  .gTile{
+    position:relative;height:100%;border-radius:16px;border:1px solid #ffffff1f;
+    background:radial-gradient(120% 100% at 50% 0%,#2a2e4e,#151830);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    color:#cfd5ea;font:800 11px/1.1 system-ui;padding:4px;overflow:hidden;
+  }
+  .gTile.selected{
+    border-color:#ff5ec0;box-shadow:0 0 0 2px #ff3ea5, 0 6px 18px #ff3ea544;
+    background:radial-gradient(120% 100% at 50% 0%,#3b2a4a,#1c1330);
+  }
+  .gTile.selected::after{
+    content:'\2713';position:absolute;top:5px;inset-inline-end:5px;width:16px;height:16px;
+    border-radius:50%;background:#ff3ea5;color:#fff;font:900 10px/16px system-ui;text-align:center;
+  }
+  .gTile.locked{color:#8f96ad}
+  .gTile.hasThumb{padding:0;justify-content:flex-end;gap:0}
+  .gTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:15px;pointer-events:none}
+  .gTile.hasThumb::before{content:'';position:absolute;inset:0;border-radius:15px;background:linear-gradient(180deg,#0b0e1e00 42%,#0b0e1ee0 78%);pointer-events:none}
+  .gTile.hasThumb .gName{position:relative;z-index:1;width:100%;padding:0 3px 5px;font:800 10px/1.05 system-ui;text-align:center;color:#eef1fa;text-shadow:0 1px 2px #000a}
+  .gTile .gLock{font-size:16px;opacity:.85}
+  .gTile .gPrice{
+    position:absolute;bottom:4px;inset-inline-start:0;inset-inline-end:0;
+    display:flex;align-items:center;justify-content:center;gap:3px;font:800 10px system-ui;color:#ffd9f2;
+  }
+  .gTile .gPrice .gemIcon{width:9px;height:9px}
+  .gActions{display:flex;gap:9px;align-items:center}
+  .gSave{
+    flex:1;border:0;border-radius:16px;padding:13px;font:900 15px/1 system-ui;color:#2b0720;
+    background:linear-gradient(180deg,#ff9bd6,#ff3ea5 62%,#d81f7e);
+    box-shadow:0 5px 0 #8d1152,0 10px 24px #ff3ea544;
+  }
+  .gReset{
+    width:50px;height:50px;flex:0 0 auto;border-radius:50%;border:1px solid #ffffff2e;
+    background:#151830ee;color:#ffd9f2;font:800 19px/1 system-ui;
+    box-shadow:0 4px 14px #0007;
+  }
+  .gTabBar{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#12142af2,#0a0b16fa);
+    border-top:1px solid #ffffff1f;
+    box-shadow:0 -8px 26px #0008;
+  }
+  .gTab{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    border:0;border-radius:14px;padding:6px 2px;background:none;
+    color:#98a0bb;font:800 9.5px/1.15 system-ui;
+  }
+  .gTabIcon{width:19px;height:19px;display:block}
+  .gTabIcon svg{width:100%;height:100%;display:block}
+  .gTab.selected{color:#ffd0ec;background:#ff3ea51f;box-shadow:inset 0 0 0 1px #ff3ea555}
+  @media(max-height:700px){
+    .gSheet{margin:0 8px 6px;padding:8px 10px 10px;border-radius:20px;gap:7px}
+    .gGrid{gap:7px}
+    .gCat{padding:6px 12px;font-size:11px}
+    .gSave{padding:11px;font-size:14px}
+    .gReset{width:44px;height:44px}
+    .gTab{font-size:9px;padding:5px 1px}
+  }
   /* ---------- garage / customization ---------- */
   .btnIcon{width:15px;height:15px;fill:currentColor;margin-inline-end:6px;vertical-align:-2px;flex:0 0 auto}
   #customBtn{font-size:14px;padding:10px 22px;min-width:0;background:linear-gradient(180deg,#f8e8ff,#d9b7ff);box-shadow:0 4px 0 #7751a0,0 10px 20px rgba(0,0,0,.35)}
@@ -336,25 +458,34 @@
     </section>
 
     <button id="bikeBtn" type="button">🏍️ اركبي</button>
-    <section id="customPanel" class="hide" aria-label="تخصيص الشخصية">
-      <h2>✨ دولاب ليفي</h2>
-      <h3>اختاري اللوك</h3>
-      <div class="choiceRow">
-        <button class="choice selected" data-outfit>الأساسي</button>
-        <button class="choice" data-outfit>وردي</button>
-        <button class="choice" data-outfit>بنفسجي</button>
-        <button class="choice" data-outfit>ذهبي</button>
-      </div>
-      <h3>المكياج</h3>
-      <div class="choiceRow">
-        <button class="choice selected" data-makeup>طبيعي</button>
-        <button class="choice" data-makeup>سهرة</button>
-        <button class="choice" data-makeup>بدون</button>
-      </div>
-      <div class="panelActions">
-        <button id="panelPlay" type="button">▶ العب</button>
-        <button id="closeCustom" type="button">تم</button>
-      </div>
+    <section id="customPanel" class="hide garage" aria-label="دولاب ليفي">
+      <header class="gTop">
+        <button id="gBack" class="gIcon" type="button" aria-label="رجوع">&#8249;</button>
+        <div class="gBrand"><span class="gCrown">&#9819;</span><span class="gWord" dir="ltr">Leffy</span></div>
+        <div class="gCur">
+          <span class="gPill coins"><i class="coinIcon"></i><b id="gCoins">0</b></span>
+          <span class="gPill gems"><i class="gemIcon"></i><b id="gGems">0</b></span>
+        </div>
+        <button id="gGear" class="gIcon" type="button" aria-label="الإعدادات">&#9881;</button>
+      </header>
+
+      <section id="gSheet" class="gSheet">
+        <div class="gHandle"></div>
+        <div class="gCatRow" id="gCatRow"></div>
+        <div class="gGrid" id="gGrid"></div>
+        <div class="gActions">
+          <button id="gSave" class="gSave" type="button">حفظ</button>
+          <button id="gReset" class="gReset" type="button" aria-label="إعادة الضبط">&#8635;</button>
+        </div>
+      </section>
+
+      <nav class="gTabBar" id="gTabBar">
+        <button class="gTab selected" type="button" data-sec="character"><span class="gTabIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12.2a4 4 0 100-8 4 4 0 000 8zM4.5 20.5c.6-3.6 3.7-5.6 7.5-5.6s6.9 2 7.5 5.6"/></svg></span><span>الشخصية</span></button>
+        <button class="gTab" type="button" data-sec="bikes"><span class="gTabIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.2"/><circle cx="18.5" cy="16.5" r="3.2"/><path d="M8.7 16.5h5.1l3-6.2h2.4M9.6 10.3h4.4"/></svg></span><span>الموتوسيكلات</span></button>
+        <button class="gTab" type="button" data-sec="clothes"><span class="gTabIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5L4.5 7l1.8 4.2 2-.8V20h7.4V10.4l2 .8L19.5 7 15 4.5c-.6 1.4-1.6 2.1-3 2.1s-2.4-.7-3-2.1z"/></svg></span><span>الملابس</span></button>
+        <button class="gTab" type="button" data-sec="makeup"><span class="gTabIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5l6 6-9.6 9.6-6-6z"/><path d="M5.4 13.6l6 6"/></svg></span><span>الميكاب</span></button>
+        <button class="gTab" type="button" data-sec="acc"><span class="gTabIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5h12l-1.2 11H7.2z"/><path d="M9 9.5a3 3 0 016 0"/></svg></span><span>الاكسسوارات</span></button>
+      </nav>
     </section>
 
     <section id="over" class="screen hide">
